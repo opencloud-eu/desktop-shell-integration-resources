@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.18)
 
 # we need at least one language for GNUInstallDirs
-project(desktop-shell-integration-resources VERSION 1.0.0 LANGUAGES C)
+project(desktop-shell-integration-resources VERSION 1.0.0 LANGUAGES NONE)
 
 include(FeatureSummary)
 feature_summary(WHAT REQUIRED_PACKAGES_NOT_FOUND FATAL_ON_MISSING_REQUIRED_PACKAGES)
@@ -28,7 +28,7 @@ if( UNIX AND NOT APPLE )
     configure_package_config_file(
             "${CMAKE_CURRENT_SOURCE_DIR}/OpenCloudShellResourcesConfig.cmake.in"
             "${CMAKE_CURRENT_BINARY_DIR}/OpenCloudShellResourcesConfig.cmake"
-            INSTALL_DESTINATION "${CMAKE_INSTALL_LIBDIR}/cmake/OpenCloudShellResources"
+            INSTALL_DESTINATION "${CMAKE_INSTALL_DATADIR}/cmake/OpenCloudShellResources"
     )
 
     ecm_setup_version(PROJECT
@@ -37,7 +37,7 @@ if( UNIX AND NOT APPLE )
     install(FILES
             "${CMAKE_CURRENT_BINARY_DIR}/OpenCloudShellResourcesConfig.cmake"
             "${CMAKE_CURRENT_BINARY_DIR}/OpenCloudShellResourcesConfigVersion.cmake"
-            DESTINATION "${CMAKE_INSTALL_LIBDIR}/cmake/OpenCloudShellResources"
+            DESTINATION "${CMAKE_INSTALL_DATADIR}/cmake/OpenCloudShellResources"
             COMPONENT Devel
     )
 endif()
